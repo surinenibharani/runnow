@@ -22,6 +22,7 @@ import { marathonSleepRecoveryPosts } from "./posts-marathon-sleep-recovery";
 import { weatherRunningGearPosts } from "./posts-weather-running-gear";
 import { atlanticCityMarathonPosts } from "./posts-atlantic-city-marathon-2026";
 import { winterEastCoastPosts } from "./posts-winter-east-coast";
+import { rhabdomyolysisPosts } from "./posts-rhabdomyolysis";
 
 export const BLOG_AUTHOR = "B";
 
@@ -7235,6 +7236,7 @@ export const blogPosts: BlogPost[] = [
   ...weatherRunningGearPosts,
   ...atlanticCityMarathonPosts,
   ...winterEastCoastPosts,
+  ...rhabdomyolysisPosts,
 ];
 
 function withWhyItMatters(post: BlogPost): BlogPost {

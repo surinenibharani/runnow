@@ -1290,4 +1290,64 @@ export const SOURCES = {
     href: "https://www.runnersworld.com/gear/a20858978/what-to-wear-for-cold-weather-training/",
     publisher: "Runner's World",
   },
+  clevelandRhabdomyolysis: {
+    label: "Rhabdomyolysis: symptoms, causes, and treatments",
+    href: "https://my.clevelandclinic.org/health/diseases/21184-rhabdomyolysis",
+    publisher: "Cleveland Clinic",
+  },
+  clevelandCreatineKinase: {
+    label: "Creatine kinase (CK) test",
+    href: "https://my.clevelandclinic.org/health/diagnostics/22692-creatine-kinase-ck",
+    publisher: "Cleveland Clinic",
+  },
+  wvuRhabdoAthletes2026: {
+    label: "Rhabdomyolysis in athletes",
+    href: "https://wvumedicine.org/news/article/wvu-medicine/expert-insights/news-of-note-rhabdomyolysis-in-athletes/",
+    publisher: "WVU Medicine — Bethany Pellegrino, MD",
+  },
+  nbcRachelApaRhabdo: {
+    label: "What to know about rhabdo after a New York City Marathon death",
+    href: "https://www.nbcnews.com/health/health-news/rhabdomyolysis-symptoms-treatment-nyc-marathon-runner-death-what-know-rcna607262",
+    publisher: "NBC News",
+  },
+  cbsRachelApaRhabdo: {
+    label: "NYC marathoner and rhabdomyolysis, as described by her father",
+    href: "https://www.cbsnews.com/news/nyc-marathon-runner-rhabdomyolysis-death-condition/",
+    publisher: "CBS News",
+  },
+  usaTodayAnthonyEllis: {
+    label: "Philadelphia Marathon runner dies; family cites rhabdomyolysis",
+    href: "https://www.usatoday.com/story/sports/2026/12/01/philadelphia-marathon-runner-anthony-ellis-dies-rhabdomyolysis/93029692007/",
+    publisher: "USA Today",
+  },
+  straitsTimesSpinRhabdo: {
+    label: "When a workout becomes a medical emergency: spin class and rhabdomyolysis",
+    href: "https://www.straitstimes.com/singapore/health/when-a-workout-becomes-a-medical-emergency-the-rise-of-rhabdomyolysis",
+    publisher: "The Straits Times",
+  },
+  cbcRhabdoIncrease: {
+    label: "Exercise-induced rhabdomyolysis after a first spin class",
+    href: "https://www.cbc.ca/news/health/rhabdo-exercise-induced-illness-9.7155169",
+    publisher: "CBC News",
+  },
+  athleticBusinessFrenshipRhabdo: {
+    label: "High school football players treated for rhabdomyolysis symptoms",
+    href: "https://www.athleticbusiness.com/operations/safety-security/article/16542118/studentathletes-hospitalized-with-rhabdo-symptoms-following-offseason-football-workout",
+    publisher: "Athletic Business",
+  },
+  tuftsLacrosseRhabdoInvestigation: {
+    label: "Tufts men's lacrosse offseason workout investigation",
+    href: "https://www.usalacrosse.com/magazine/college/men/tufts-shares-summary-investigation-mens-lacrosse-offseason-workouts",
+    publisher: "USA Lacrosse",
+  },
+  tuftsDailyRhabdoInvestigation: {
+    label: "Investigation into the Tufts lacrosse rhabdomyolysis hospitalizations",
+    href: "https://www.tuftsdaily.com/article/2025/02/investigation-into-lacrosse-rhabdo-hospitalizations-released-by-administration",
+    publisher: "The Tufts Daily",
+  },
+  nejmSickleCellTraitRhabdo: {
+    label: "Sickle cell trait, exertional rhabdomyolysis, and mortality among U.S. Army soldiers",
+    href: "https://www.nejm.org/doi/full/10.1056/NEJMoa1516257",
+    publisher: "New England Journal of Medicine",
+  },
 } satisfies Record<string, BlogSource>;
