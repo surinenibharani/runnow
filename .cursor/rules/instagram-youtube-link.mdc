@@ -1,0 +1,14 @@
+---
+description: Put the YouTube channel on every branded social image
+alwaysApply: true
+---
+
+# YouTube link on branded images
+
+From here on, every LetsRunNow image made for Instagram or other social posting includes the channel link in the footer, with the handle.
+
+**Link:** `youtube.com/@letsrunnow`
+
+Set it in type on the image, readable, next to `@letsrunnowcoach`. Do not leave it only in the caption.
+
+Applies to new graphics in `public/instagram/` and any other branded social image. Leave older posted graphics unchanged unless the user asks to update them.
