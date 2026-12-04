@@ -2,11 +2,12 @@ import { unstable_cache } from "next/cache";
 import { prisma } from "@/lib/prisma";
 
 export const getCommentCount = unstable_cache(
-  async (postSlug: string): Promise<number> => {
+  async (postSlug: string): Promise<number | null> => {
     try {
       return await prisma.blogComment.count({ where: { postSlug } });
-    } catch {
-      return 0;
+    } catch (error) {
+      console.error("comment count failed", error);
+      return null;
     }
   },
   ["blog-comment-count"],
@@ -23,7 +24,8 @@ async function fetchCommentCountsBySlug(): Promise<Record<string, number>> {
     return Object.fromEntries(
       rows.map((row) => [row.postSlug, row._count.id])
     );
-  } catch {
+  } catch (error) {
+    console.error("comment counts failed", error);
     return {};
   }
 }

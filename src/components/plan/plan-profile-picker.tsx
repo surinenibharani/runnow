@@ -110,7 +110,7 @@ export function PlanProfilePicker({
           Miles and minutes step up from the Novice template the way classic
           planners do (
           <a
-            href="https://www.halhigdon.com/training-programs/"
+            href="https://www.halhigdon.com/training/"
             className="text-primary hover:underline"
             target="_blank"
             rel="noopener noreferrer"
@@ -155,7 +155,7 @@ export function PlanProfilePicker({
               {familyId === "full-marathon" ? "Marathon" : familyId === "10k" ? "10K" : "Half-marathon"}{" "}
               tables usually assume you can already jog about 30 minutes (
               <a
-                href="https://www.halhigdon.com/training-programs/"
+                href="https://www.halhigdon.com/training/"
                 className="text-primary hover:underline"
                 target="_blank"
                 rel="noopener noreferrer"

@@ -25,8 +25,8 @@ import { formatSiteDateKey } from "@/lib/date-keys";
 type PostContentProps = {
   post: BlogPost;
   related?: BlogPost[];
-  commentCount?: number;
-  likeCount?: number;
+  commentCount?: number | null;
+  likeCount?: number | null;
   likedByMe?: boolean;
   previewToken?: string;
   scheduled?: boolean;
@@ -37,8 +37,8 @@ type PostContentProps = {
 export function PostContent({
   post,
   related = [],
-  commentCount = 0,
-  likeCount = 0,
+  commentCount = null,
+  likeCount = null,
   likedByMe = false,
   previewToken,
   scheduled = false,
@@ -107,9 +107,11 @@ export function PostContent({
             <>
               <span aria-hidden>·</span>
               <a href="#comments" className="text-primary hover:underline">
-                {commentCount === 0
-                  ? "Leave a comment"
-                  : `${commentCount} comment${commentCount === 1 ? "" : "s"}`}
+                {commentCount == null
+                  ? "Comments"
+                  : commentCount === 0
+                    ? "Leave a comment"
+                    : `${commentCount} comment${commentCount === 1 ? "" : "s"}`}
               </a>
             </>
           )}

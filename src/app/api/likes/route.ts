@@ -59,8 +59,12 @@ export async function GET(request: Request) {
     ]);
 
     return NextResponse.json({ count, liked: Boolean(likedRow) });
-  } catch {
-    return NextResponse.json({ count: 0, liked: false });
+  } catch (error) {
+    console.error("like count failed", error);
+    return NextResponse.json(
+      { error: "Likes are temporarily unavailable" },
+      { status: 503 }
+    );
   }
 }
 

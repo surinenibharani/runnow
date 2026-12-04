@@ -8,7 +8,7 @@ import type { ContentLikeTargetType } from "@/lib/engagement/content-likes";
 type ContentLikeButtonProps = {
   targetType: ContentLikeTargetType;
   targetSlug: string;
-  initialCount?: number;
+  initialCount?: number | null;
   initialLiked?: boolean;
   className?: string;
   compact?: boolean;
@@ -17,12 +17,12 @@ type ContentLikeButtonProps = {
 export function ContentLikeButton({
   targetType,
   targetSlug,
-  initialCount = 0,
+  initialCount = null,
   initialLiked = false,
   className,
   compact = false,
 }: ContentLikeButtonProps) {
-  const [count, setCount] = useState(initialCount);
+  const [count, setCount] = useState<number | null>(initialCount);
   const [liked, setLiked] = useState(initialLiked);
   const [error, setError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
@@ -33,19 +33,27 @@ export function ContentLikeButton({
       `/api/likes?type=${encodeURIComponent(targetType)}&slug=${encodeURIComponent(targetSlug)}`
     )
       .then(async (res) => {
-        if (!res.ok) return;
+        if (!res.ok) {
+          if (!cancelled && initialCount == null) {
+            setError("Likes are temporarily unavailable.");
+          }
+          return;
+        }
         const data = (await res.json()) as { count?: number; liked?: boolean };
         if (cancelled) return;
         if (typeof data.count === "number") setCount(data.count);
         if (typeof data.liked === "boolean") setLiked(data.liked);
+        setError(null);
       })
       .catch(() => {
-        /* keep SSR count */
+        if (!cancelled && initialCount == null) {
+          setError("Likes are temporarily unavailable.");
+        }
       });
     return () => {
       cancelled = true;
     };
-  }, [targetSlug, targetType]);
+  }, [initialCount, targetSlug, targetType]);
 
   const onToggle = useCallback(() => {
     setError(null);
@@ -54,7 +62,7 @@ export function ContentLikeButton({
     const prevLiked = liked;
     const nextLiked = !liked;
     setLiked(nextLiked);
-    setCount((c) => Math.max(0, c + (nextLiked ? 1 : -1)));
+    setCount((c) => Math.max(0, (c ?? 0) + (nextLiked ? 1 : -1)));
 
     startTransition(async () => {
       try {
@@ -86,7 +94,9 @@ export function ContentLikeButton({
   }, [count, liked, startTransition, targetSlug, targetType]);
 
   const label =
-    count === 0 ? "Like" : `${count} like${count === 1 ? "" : "s"}`;
+    count == null || count === 0
+      ? "Like"
+      : `${count} like${count === 1 ? "" : "s"}`;
 
   return (
     <div className={cn("space-y-1.5", className)}>

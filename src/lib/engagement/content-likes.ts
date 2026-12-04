@@ -90,7 +90,7 @@ export async function getContentLikeState(
   targetType: ContentLikeTargetType,
   targetSlug: string,
   identityKey?: string | null
-): Promise<ContentLikeState> {
+): Promise<ContentLikeState | null> {
   try {
     const [count, likedRow] = await Promise.all([
       prisma.contentLike.count({
@@ -111,8 +111,9 @@ export async function getContentLikeState(
     ]);
 
     return { count, liked: Boolean(likedRow) };
-  } catch {
-    return { count: 0, liked: false };
+  } catch (error) {
+    console.error("content like state failed", error);
+    return null;
   }
 }
 
@@ -120,20 +121,24 @@ export async function getContentLikeState(
 export async function getContentLikeStateForSession(
   targetType: ContentLikeTargetType,
   targetSlug: string
-): Promise<ContentLikeState> {
+): Promise<ContentLikeState | null> {
   const { identityKey } = await resolveLikeIdentity();
   return getContentLikeState(targetType, targetSlug, identityKey);
 }
 
 /** Cached public like count — does not read cookies, so pages can stay ISR. */
 export const getCachedLikeCount = unstable_cache(
-  async (targetType: ContentLikeTargetType, targetSlug: string) => {
+  async (
+    targetType: ContentLikeTargetType,
+    targetSlug: string
+  ): Promise<number | null> => {
     try {
       return await prisma.contentLike.count({
         where: { targetType, targetSlug },
       });
-    } catch {
-      return 0;
+    } catch (error) {
+      console.error("cached like count failed", error);
+      return null;
     }
   },
   ["content-like-count"],

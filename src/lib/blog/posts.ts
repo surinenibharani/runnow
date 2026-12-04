@@ -3672,7 +3672,7 @@ export const blogPosts: BlogPost[] = [
       {
         question: "When can I start running again after giving birth?",
         answer:
-          "There's no universal week number. Many clinicians discuss clearance around 6 weeks for uncomplicated vaginal births — longer after C-section or complications — but **clearance for exercise is not the same as ready to run**. The [2024 BJSM Delphi consensus](https://pubmed.ncbi.nlm.nih.gov/38148108/) (Christopher et al.) uses a **minimum recovery period plus screening**, then an individualized walk-run — not a calendar green light. The [Goom et al. postnatal guideline (BJSM 2019)](https://doi.org/10.1136/bjsports-2019-081571) still maps pelvic-floor and abdominal milestones. Build from walking and pelvic-floor–friendly strength; run-walk comes later when walking feels easy and red flags (leaking, heaviness, pain) are absent. Always follow your OB, midwife, or pelvic health clinician — see our [postpartum return guide](/blog/postpartum-return-to-run).",
+          "There's no universal week number. Many clinicians discuss clearance around 6 weeks for uncomplicated vaginal births — longer after C-section or complications — but **clearance for exercise is not the same as ready to run**. The [2024 BJSM Delphi consensus](https://pubmed.ncbi.nlm.nih.gov/38148108/) (Christopher et al.) uses a **minimum recovery period plus screening**, then an individualized walk-run — not a calendar green light. The [Goom, Donnelly, and Brockwell postnatal guideline (2019)](https://www.absolute.physio/wp-content/uploads/2019/09/returning-to-running-postnatal-guidelines.pdf) still maps pelvic-floor and abdominal milestones. Build from walking and pelvic-floor–friendly strength; run-walk comes later when walking feels easy and red flags (leaking, heaviness, pain) are absent. Always follow your OB, midwife, or pelvic health clinician — see our [postpartum return guide](/blog/postpartum-return-to-run).",
       },
       {
         question: "Can running cause me to lose my period?",
@@ -3849,7 +3849,7 @@ export const blogPosts: BlogPost[] = [
         heading: "Pregnancy and postpartum return",
         paragraphs: [
           "Many women run during pregnancy with medical clearance. Postpartum return needs more patience than your pre-baby Strava stats suggest — pelvic floor recovery often matters more than cardio fitness.",
-          "The [2024 BJSM Delphi consensus](https://pubmed.ncbi.nlm.nih.gov/38148108/) and the earlier [Goom et al. postnatal return-to-running framework](https://doi.org/10.1136/bjsports-2019-081571) (BJSM 2019) both stress that clearance at ~6 weeks is a conversation starter, not permission to resume pre-pregnancy mileage.",
+          "The [2024 BJSM Delphi consensus](https://pubmed.ncbi.nlm.nih.gov/38148108/) and the earlier [Goom, Donnelly, and Brockwell return-to-running guideline (2019)](https://www.absolute.physio/wp-content/uploads/2019/09/returning-to-running-postnatal-guidelines.pdf) both stress that clearance at ~6 weeks is a conversation starter, not permission to resume pre-pregnancy mileage.",
           "In-pregnancy guide: [running during pregnancy](/blog/running-during-pregnancy). After birth: [postpartum return to run](/blog/postpartum-return-to-run).",
         ],
         subsections: [

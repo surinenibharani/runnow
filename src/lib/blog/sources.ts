@@ -414,8 +414,8 @@ export const SOURCES = {
   },
   cdcLightningSafety: {
     label: "Lightning safety — when thunder roars, go indoors",
-    href: "https://www.cdc.gov/niosh/lightning/about/index.html",
-    publisher: "CDC / NIOSH",
+    href: "https://www.cdc.gov/lightning/safety/",
+    publisher: "Centers for Disease Control and Prevention (CDC)",
   },
   exerciseAfterPregnancy: {
     label: "Exercise after pregnancy",
@@ -853,9 +853,9 @@ export const SOURCES = {
   },
   wirecutterCasualSuperShoes: {
     label:
-      "Effects of advanced footwear technology on running economy — systematic review & meta-analysis (2025)",
-    href: "https://www.frontiersin.org/journals/sports-and-active-living/articles/10.3389/fspor.2025.1509322/full",
-    publisher: "Frontiers in Sports and Active Living",
+      "Effects of advanced footwear technology on running economy and endurance performance — systematic review & meta-analysis (2025)",
+    href: "https://doi.org/10.1055/a-2637-7283",
+    publisher: "International Journal of Sports Medicine",
   },
   mortonsShoeOrthoticsColo2020: {
     label:
@@ -1020,7 +1020,7 @@ export const SOURCES = {
   combinedHormonalContraceptiveMusculoskeletalBJSM2023: {
     label:
       "Combined hormonal contraceptive use and musculoskeletal conditions or injuries — systematic review (BJSM, 2023)",
-    href: "https://doi.org/10.1136/bjsports-2022-105517",
+    href: "https://doi.org/10.1136/bjsports-2022-106519",
     publisher: "British Journal of Sports Medicine",
   },
   hormonalContraceptiveAthleticPerformance2020: {
@@ -1042,10 +1042,9 @@ export const SOURCES = {
     publisher: "Sports Health",
   },
   overtrainingUnderstanding2024: {
-    label:
-      "Overtraining syndrome: how to recognize and deal with it — review (Radzimiński & Jastrzębski, 2024)",
-    href: "https://doi.org/10.2478/hukin-2024-0003",
-    publisher: "Journal of Human Kinetics",
+    label: "Overtraining syndrome — symptoms, causes, and treatment",
+    href: "https://my.clevelandclinic.org/health/diseases/overtraining-syndrome",
+    publisher: "Cleveland Clinic",
   },
   ecssAcsmOvertrainingConsensus2012: {
     label:
@@ -1096,17 +1095,17 @@ export const SOURCES = {
   },
   delayedOnsetMuscleSoreness: {
     label: "Delayed onset muscle soreness (DOMS)",
-    href: "https://my.clevelandclinic.org/health/diseases/22183-delayed-onset-muscle-soreness-doms",
+    href: "https://my.clevelandclinic.org/health/diseases/delayed-onset-muscle-soreness",
     publisher: "Cleveland Clinic",
   },
   ankleSprainMayo: {
     label: "Sprained ankle — diagnosis & treatment",
-    href: "https://www.mayoclinic.org/diseases-conditions/sprained-ankle/diagnosis-treatment/drc-20376449",
+    href: "https://www.mayoclinic.org/diseases-conditions/sprained-ankle/diagnosis-treatment/drc-20353231",
     publisher: "Mayo Clinic",
   },
   piriformisCleveland: {
     label: "Piriformis syndrome",
-    href: "https://my.clevelandclinic.org/health/diseases/22453-piriformis-syndrome",
+    href: "https://my.clevelandclinic.org/health/diseases/23495-piriformis-syndrome",
     publisher: "Cleveland Clinic",
   },
   trochantericBursitisMayo: {
@@ -1121,9 +1120,9 @@ export const SOURCES = {
   },
   postpartumReturnToRunGoom2019: {
     label:
-      "Returning to running postnatal — guideline for medical, health and fitness professionals (Goom et al., BJSM 2019)",
-    href: "https://doi.org/10.1136/bjsports-2019-081571",
-    publisher: "British Journal of Sports Medicine",
+      "Returning to running postnatal — guideline for medical, health and fitness professionals (Goom, Donnelly, and Brockwell, 2019)",
+    href: "https://www.absolute.physio/wp-content/uploads/2019/09/returning-to-running-postnatal-guidelines.pdf",
+    publisher: "Postnatal return-to-running guideline",
   },
   postpartumReturnToRunChristopher2024: {
     label:
@@ -1138,8 +1137,8 @@ export const SOURCES = {
     publisher: "British Journal of Sports Medicine",
   },
   cdcHeatPrevention: {
-    label: "Preventing heat-related illness",
-    href: "https://www.cdc.gov/heat-health/prevention/index.html",
+    label: "Heat and your health — stay cool, hydrate, and know the symptoms",
+    href: "https://www.cdc.gov/heat-health/about/index.html",
     publisher: "Centers for Disease Control and Prevention (CDC)",
   },
   cdcHypothermiaFrostbite: {
@@ -1219,7 +1218,7 @@ export const SOURCES = {
   },
   higdonTrainingPrograms: {
     label: "Hal Higdon training programs",
-    href: "https://www.halhigdon.com/training-programs/",
+    href: "https://www.halhigdon.com/training/",
     publisher: "Hal Higdon",
   },
   jackDanielsVdot: {

@@ -206,7 +206,7 @@ export const longtailBeginnerPosts: BlogPost[] = [
       {
         question: "How long should DOMS last?",
         answer:
-          "Cleveland Clinic notes delayed-onset soreness typically peaks 24–72 hours after unaccustomed work and then fades. Pain that is still climbing after that, or sitting on one bone spot, is not classic DOMS.",
+          "Cleveland Clinic notes delayed-onset soreness usually starts one to three days after intense, new, or eccentric work and fades within a few days. Pain that lasts a week or more, keeps climbing, or sits on one bone spot is not classic DOMS.",
       },
       {
         question: "Should I stretch hard when I'm sore?",
@@ -236,7 +236,7 @@ export const longtailBeginnerPosts: BlogPost[] = [
     sections: [
       {
         paragraphs: [
-          "**Delayed-onset muscle soreness (DOMS)** is the stiff, two-sided, 'I did something new' feeling that shows up a day later. It is annoying. It is not automatically an injury.",
+          "**Delayed-onset muscle soreness (DOMS)** is the stiff, two-sided, 'I did something new' feeling that shows up one to three days later. It is annoying. It is not automatically an injury.",
           "Injury patterns are pickier: one spot, sharper as the run continues, swelling, or a limp that rest doesn't explain. Shin-bone pinpoint pain is a different conversation than tired quads.",
           "**Educational only — not medical advice.** Night pain, numbness, or inability to hop on one foot needs a clinician, not a blog flowchart.",
         ],

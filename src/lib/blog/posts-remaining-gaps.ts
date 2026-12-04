@@ -68,7 +68,7 @@ export const remainingGapPosts: BlogPost[] = [
         heading: "Clearance is the starting line — not the finish",
         paragraphs: [
           "ACOG's guidance on [exercise after pregnancy](https://www.acog.org/womens-health/faqs/exercise-after-pregnancy) emphasizes gradual return and listening to your body. 'Cleared for exercise' usually means light activity is okay — not that impact running is automatic.",
-          "The [2024 BJSM Delphi consensus on postpartum run-readiness](https://pubmed.ncbi.nlm.nih.gov/38148108/) (Christopher et al.) recommends a **minimum recovery period**, then an **individualized** timeline — screen pelvic-floor symptoms, strength, sleep, and prior training before impact. The earlier [Goom et al. postnatal return-to-running framework](https://doi.org/10.1136/bjsports-2019-081571) (BJSM 2019) still helps as a milestone checklist: clearance at ~6 weeks is a conversation starter, not a green light to resume pre-pregnancy mileage.",
+          "The [2024 BJSM Delphi consensus on postpartum run-readiness](https://pubmed.ncbi.nlm.nih.gov/38148108/) (Christopher et al.) recommends a **minimum recovery period**, then an **individualized** timeline — screen pelvic-floor symptoms, strength, sleep, and prior training before impact. The earlier [Goom, Donnelly, and Brockwell return-to-running guideline (2019)](https://www.absolute.physio/wp-content/uploads/2019/09/returning-to-running-postnatal-guidelines.pdf) still helps as a milestone checklist: clearance at ~6 weeks is a conversation starter, not a green light to resume pre-pregnancy mileage.",
         ],
         list: [
           "Get explicit clearance for your birth type and complications",

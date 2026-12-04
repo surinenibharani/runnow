@@ -26,7 +26,7 @@ type BlogCommentsProps = {
   /** Content slug (blog post or tip). */
   postSlug: string;
   targetType?: "blog" | "tip";
-  initialCount?: number;
+  initialCount?: number | null;
 };
 
 function commentsApiPath(targetType: "blog" | "tip", slug: string): string {
@@ -46,11 +46,12 @@ function commentItemPath(
 export function BlogComments({
   postSlug,
   targetType = "blog",
-  initialCount = 0,
+  initialCount = null,
 }: BlogCommentsProps) {
   const { data: session, status: sessionStatus } = useSession();
   const [comments, setComments] = useState<Comment[]>([]);
-  const [commentCount, setCommentCount] = useState(initialCount);
+  const [commentCount, setCommentCount] = useState<number | null>(initialCount);
+  const [loadError, setLoadError] = useState("");
   const [loading, setLoading] = useState(true);
   const [authorName, setAuthorName] = useState("");
   const [content, setContent] = useState("");
@@ -78,10 +79,16 @@ export function BlogComments({
   const loadComments = useCallback(async () => {
     try {
       const res = await fetch(apiPath, { cache: "no-store" });
-      if (!res.ok) return;
+      if (!res.ok) {
+        setLoadError("Comments are temporarily unavailable.");
+        return;
+      }
       const data = await res.json();
+      setLoadError("");
       setComments(data.comments ?? []);
       setCommentCount(data.comments?.length ?? 0);
+    } catch {
+      setLoadError("Comments are temporarily unavailable.");
     } finally {
       setLoading(false);
     }
@@ -123,7 +130,7 @@ export function BlogComments({
     }
 
     setComments((prev) => [data.comment, ...prev]);
-    setCommentCount((count) => count + 1);
+    setCommentCount((count) => (count ?? 0) + 1);
     setContent("");
     setTurnstileToken(null);
   }
@@ -191,7 +198,7 @@ export function BlogComments({
     }
 
     setComments((prev) => prev.filter((comment) => comment.id !== commentId));
-    setCommentCount((count) => Math.max(0, count - 1));
+    setCommentCount((count) => Math.max(0, (count ?? 0) - 1));
     if (editingId === commentId) cancelEdit();
   }
 
@@ -207,7 +214,9 @@ export function BlogComments({
         <h2 id={`comments-heading-${postSlug}`} className="text-xl font-bold">
           Comments
         </h2>
-        <span className="text-sm text-muted-foreground">({commentCount})</span>
+        {commentCount != null && (
+          <span className="text-sm text-muted-foreground">({commentCount})</span>
+        )}
       </div>
 
       <form
@@ -284,6 +293,10 @@ export function BlogComments({
       {loading ? (
         <p className="text-sm text-muted-foreground" role="status" aria-live="polite">
           Loading comments…
+        </p>
+      ) : loadError ? (
+        <p className="text-sm text-destructive" role="alert">
+          {loadError}
         </p>
       ) : comments.length === 0 ? (
         <p className="text-sm text-muted-foreground">
