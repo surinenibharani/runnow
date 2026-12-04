@@ -32,11 +32,14 @@ Do NOT invent numbers, diagnoses, or gear brands.
 Keep the same action intent. Return JSON: {"headline":"...","body":"..."}`;
 
   const user = JSON.stringify({
-    headline: brief.headline,
-    body: brief.body,
+    headline: brief.headline.slice(0, 200),
+    body: brief.body.slice(0, 800),
     action: brief.action,
-    reasons: brief.reasons,
-    todayWorkout: brief.todayWorkout,
+    reasons: brief.reasons.slice(0, 8).map((reason) => reason.slice(0, 240)),
+    todayWorkout: {
+      label: brief.todayWorkout.label.slice(0, 120),
+      kind: brief.todayWorkout.kind,
+    },
     confidence: brief.confidence,
   });
 

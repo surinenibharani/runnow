@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
+import { loadAdaptiveBriefForUser } from "@/lib/adaptive-brief-for-user";
 import {
   isAdaptiveAiConfigured,
   polishAdaptiveBrief,
 } from "@/lib/adaptive-ai";
-import type { AdaptiveBrief } from "@/lib/adaptive-brief";
 import { getClientIp, rateLimitAsync } from "@/lib/security/rate-limit";
 
 export async function POST(request: Request) {
@@ -38,15 +38,9 @@ export async function POST(request: Request) {
     );
   }
 
-  let brief: AdaptiveBrief;
-  try {
-    const body = (await request.json()) as { brief?: AdaptiveBrief };
-    if (!body.brief?.headline || !body.brief?.body || !body.brief?.action) {
-      return NextResponse.json({ error: "Invalid brief" }, { status: 400 });
-    }
-    brief = body.brief;
-  } catch {
-    return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
+  const brief = await loadAdaptiveBriefForUser(session.user.id);
+  if (!brief) {
+    return NextResponse.json({ error: "User not found" }, { status: 404 });
   }
 
   const result = await polishAdaptiveBrief(brief);

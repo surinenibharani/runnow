@@ -43,4 +43,8 @@ describe("fail-closed rate-limit keys", () => {
     assert.equal(isFailClosedRateLimitKey("like:ip:1.2.3.4"), false);
     assert.equal(isFailClosedRateLimitKey("stripe-checkout:user-1"), false);
   });
+
+  it("refuses the paid coaching polish when Redis is missing", () => {
+    assert.equal(isFailClosedRateLimitKey("adaptive-polish:user-1:1.2.3.4"), true);
+  });
 });

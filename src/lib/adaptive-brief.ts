@@ -48,7 +48,7 @@ export type AdaptiveBrief = {
   };
   coachingPriority: RunSuggestion[];
   confidence: "low" | "medium" | "high";
-  /** Always rules today; optional polish may set this client-side. */
+  /** Rules decide the brief. Optional polish may rewrite the wording afterward. */
   engine: "adaptive";
 };
 

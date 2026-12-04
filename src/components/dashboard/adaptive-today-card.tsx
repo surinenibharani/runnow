@@ -86,7 +86,7 @@ export function AdaptiveTodayCard({
         const res = await fetch("/api/adaptive/polish", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ brief }),
+          body: JSON.stringify({}),
         });
         if (!res.ok || cancelled) return;
         const data = (await res.json()) as {

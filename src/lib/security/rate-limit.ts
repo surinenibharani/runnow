@@ -71,8 +71,9 @@ export function getClientIp(request: Request): string {
  *
  * Prefer setting UPSTASH_REDIS_REST_URL/TOKEN so limits share across instances.
  */
-export function isFailClosedRateLimitKey(_key: string): boolean {
-  return false;
+export function isFailClosedRateLimitKey(key: string): boolean {
+  // Paid model calls must not run on a per-instance memory limit.
+  return key.startsWith("adaptive-polish:");
 }
 
 function shouldFailClosedWithoutRedis(key: string): boolean {
