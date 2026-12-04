@@ -17,8 +17,8 @@ import { blogPostKeywords } from "@/lib/seo/keywords";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import {
   blogPosts,
+  getPostBySlug,
   getRelatedPosts,
-  getVisiblePostBySlug,
   isBlogPostPublished,
 } from "@/lib/blog/posts";
 import {
@@ -30,6 +30,7 @@ import {
   formatBlogPostPublishSchedule,
   isBlogPostScheduled,
 } from "@/lib/blog/preview";
+import { BlogComingSoon } from "@/components/blog/blog-coming-soon";
 import { BlogPreviewBanner } from "@/components/blog/blog-preview-banner";
 
 type PageProps = {
@@ -52,28 +53,48 @@ export async function generateMetadata({
 }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const { preview: previewToken } = await searchParams;
-  const published = getVisiblePostBySlug(slug, false);
+  const post = getPostBySlug(slug);
+  if (!post) {
+    return { title: "Page not found", robots: { index: false, follow: false } };
+  }
+
+  const published = isBlogPostPublished(post.publishedAt);
   const preview = published
     ? isValidPreviewSecret(previewToken)
     : (await hasBlogPreviewAccess()) || isValidPreviewSecret(previewToken);
 
-  const visible = getVisiblePostBySlug(slug, preview);
-  if (!visible) {
-    return { title: "Page not found", robots: { index: false, follow: false } };
+  if (!published && !preview) {
+    const description = `Coming soon. This article goes live ${formatBlogPostPublishSchedule(post.publishedAt)}.`;
+    const title = post.metaTitle ?? post.title;
+    return {
+      title,
+      description,
+      robots: {
+        index: false,
+        follow: false,
+        googleBot: { index: false, follow: false },
+      },
+      openGraph: {
+        title: seoTitle(title),
+        description,
+        url: `${SITE_URL}/blog/${slug}`,
+        siteName: SITE_NAME,
+      },
+    };
   }
 
-  const scheduled = isBlogPostScheduled(visible.publishedAt);
+  const scheduled = isBlogPostScheduled(post.publishedAt);
   const url = `${SITE_URL}/blog/${slug}`;
-  const title = visible.metaTitle ?? visible.title;
-  const description = truncateMetaDescription(visible.excerpt);
+  const title = post.metaTitle ?? post.title;
+  const description = truncateMetaDescription(post.excerpt);
   const fullTitle = seoTitle(title);
   const images = postOgImageMeta(slug, title);
 
   return {
     title,
     description,
-    keywords: blogPostKeywords(slug, visible.category),
-    authors: [{ name: visible.author }],
+    keywords: blogPostKeywords(slug, post.category),
+    authors: [{ name: post.author }],
     ...(scheduled && preview
       ? { robots: { index: false, follow: false } }
       : {}),
@@ -81,8 +102,8 @@ export async function generateMetadata({
       title: fullTitle,
       description,
       type: "article",
-      publishedTime: visible.publishedAt,
-      authors: [visible.author],
+      publishedTime: post.publishedAt,
+      authors: [post.author],
       url,
       siteName: SITE_NAME,
       images,
@@ -103,15 +124,32 @@ export async function generateMetadata({
 export default async function BlogPostPage({ params, searchParams }: PageProps) {
   const { slug } = await params;
   const { preview: previewToken } = await searchParams;
-  const published = getVisiblePostBySlug(slug, false);
-  const preview =
-    previewToken || !published
-      ? await bootstrapBlogPreview(previewToken, `/blog/${slug}`)
-      : false;
-  const post = published ?? getVisiblePostBySlug(slug, preview);
+  const post = getPostBySlug(slug);
 
   if (!post) {
     notFound();
+  }
+
+  const published = isBlogPostPublished(post.publishedAt);
+  const preview = published
+    ? false
+    : await bootstrapBlogPreview(previewToken, `/blog/${slug}`);
+
+  if (!published && !preview) {
+    return (
+      <div className="py-12 sm:py-16">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6">
+          <Breadcrumbs
+            items={[
+              { label: "Home", href: "/" },
+              { label: "Blog", href: "/blog" },
+              { label: post.title },
+            ]}
+          />
+          <BlogComingSoon post={post} related={getRelatedPosts(post, false)} />
+        </div>
+      </div>
+    );
   }
 
   const scheduled = isBlogPostScheduled(post.publishedAt);

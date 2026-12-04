@@ -30,6 +30,8 @@ type PostContentProps = {
   likedByMe?: boolean;
   previewToken?: string;
   scheduled?: boolean;
+  /** Unpublished public view: article is decorative, so skip live controls. */
+  teaser?: boolean;
 };
 
 export function PostContent({
@@ -40,9 +42,11 @@ export function PostContent({
   likedByMe = false,
   previewToken,
   scheduled = false,
+  teaser = false,
 }: PostContentProps) {
   const pathway = getBlogPathway(post.slug);
   const sections = orderBlogSectionsForReading(post.sections);
+  const TitleTag = teaser ? "p" : "h1";
 
   return (
     <article>
@@ -61,9 +65,9 @@ export function PostContent({
         >
           {post.category}
         </Badge>
-        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-[2.75rem] leading-tight">
+        <TitleTag className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-[2.75rem] leading-tight">
           {post.title}
-        </h1>
+        </TitleTag>
         <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
           {post.excerpt}
         </p>
@@ -99,26 +103,32 @@ export function PostContent({
           )}
           <span aria-hidden>·</span>
           <span>{post.readTime} read</span>
-          <span aria-hidden>·</span>
-          <a href="#comments" className="text-primary hover:underline">
-            {commentCount === 0
-              ? "Leave a comment"
-              : `${commentCount} comment${commentCount === 1 ? "" : "s"}`}
-          </a>
+          {!teaser && (
+            <>
+              <span aria-hidden>·</span>
+              <a href="#comments" className="text-primary hover:underline">
+                {commentCount === 0
+                  ? "Leave a comment"
+                  : `${commentCount} comment${commentCount === 1 ? "" : "s"}`}
+              </a>
+            </>
+          )}
         </div>
-        <div className="mt-6 space-y-5 border-t border-border/60 pt-6">
-          <ContentLikeButton
-            targetType="blog"
-            targetSlug={post.slug}
-            initialCount={likeCount}
-            initialLiked={likedByMe}
-          />
-          <PostShareButtons
-            title={post.title}
-            url={getBlogPostCanonicalUrl(post.slug, previewToken)}
-            displayUrl={getBlogPostDisplayUrl(post.slug)}
-          />
-        </div>
+        {!teaser && (
+          <div className="mt-6 space-y-5 border-t border-border/60 pt-6">
+            <ContentLikeButton
+              targetType="blog"
+              targetSlug={post.slug}
+              initialCount={likeCount}
+              initialLiked={likedByMe}
+            />
+            <PostShareButtons
+              title={post.title}
+              url={getBlogPostCanonicalUrl(post.slug, previewToken)}
+              displayUrl={getBlogPostDisplayUrl(post.slug)}
+            />
+          </div>
+        )}
       </header>
 
       <MedicalDisclaimerBanner className="mb-10">
@@ -184,7 +194,7 @@ export function PostContent({
         <BlogComments postSlug={post.slug} initialCount={commentCount} />
       )}
 
-      <StartPlanCta variant="compact" className="mt-12" />
+      {!teaser && <StartPlanCta variant="compact" className="mt-12" />}
     </article>
   );
 }
