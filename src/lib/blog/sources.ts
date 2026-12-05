@@ -1289,6 +1289,36 @@ export const SOURCES = {
     href: "https://www.runnersworld.com/gear/a20858978/what-to-wear-for-cold-weather-training/",
     publisher: "Runner's World",
   },
+  rwOffSeasonWinter2025: {
+    label: "How to train through the off-season (Leicht, Runner's World, 2025)",
+    href: "https://www.runnersworld.com/training/a69633858/how-to-train-off-season/",
+    publisher: "Runner's World",
+  },
+  rwIndoorWorkoutsRunners: {
+    label: "Indoor workouts for runners when the weather wins",
+    href: "https://www.runnersworld.com/uk/training/cross-training/a46421774/runner-indoor-workouts/",
+    publisher: "Runner's World",
+  },
+  rwDesLindenDurability2026: {
+    label: "Des Linden on durability, including treadmill work in a Michigan winter (2026)",
+    href: "https://www.runnersworld.com/training/a71462867/des-linden-fatigue-resistance-durability/",
+    publisher: "Runner's World",
+  },
+  rwMollyHuddleForm2020: {
+    label: "Molly Huddle on glutes, hip mobility, and the positions running actually uses (2020)",
+    href: "https://www.runnersworld.com/training/a32630591/molly-huddle-improve-your-running-form/",
+    publisher: "Runner's World",
+  },
+  fleetFeetHuddleWinter: {
+    label: "How Molly Huddle stays motivated to train through winter",
+    href: "https://www.fleetfeet.com/blog/how-pro-runner-molly-huddle-stays-motivated-to-train-through-winter",
+    publisher: "Fleet Feet",
+  },
+  shalaneFlanaganRoutineAbc2018: {
+    label: "Shalane Flanagan on strength, core work, and a daily stretch routine (2018)",
+    href: "https://abcnews.com/GMA/Wellness/elite-boston-marathon-contender-shalane-flanagan-shares-morning/story?id=54423293",
+    publisher: "ABC News",
+  },
   clevelandRhabdomyolysis: {
     label: "Rhabdomyolysis: symptoms, causes, and treatments",
     href: "https://my.clevelandclinic.org/health/diseases/21184-rhabdomyolysis",
